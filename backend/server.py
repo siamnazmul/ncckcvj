@@ -290,8 +290,30 @@ forex_simulator = ForexDataSimulator()
 signal_generator = SignalGenerator()
 
 
+async def initialize_historical_data():
+    """Initialize historical data with some baseline values"""
+    logger.info("Initializing historical data...")
+    for pair in CURRENCY_PAIRS:
+        # Generate 100 initial data points for each pair
+        key_1m = f"{pair}_1m"
+        key_5m = f"{pair}_5m"
+        historical_data[key_1m] = []
+        historical_data[key_5m] = []
+        
+        for _ in range(100):
+            price = forex_simulator.generate_tick(pair)
+            historical_data[key_1m].append(price)
+            if len(historical_data[key_5m]) < 100:
+                historical_data[key_5m].append(price)
+    
+    logger.info(f"Initialized data for {len(CURRENCY_PAIRS)} pairs")
+
+
 async def price_updater():
     """Background task to update prices and historical data"""
+    # Initialize data first
+    await initialize_historical_data()
+    
     while True:
         for pair in CURRENCY_PAIRS:
             # Generate new price
