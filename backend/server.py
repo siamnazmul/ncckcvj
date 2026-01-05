@@ -341,26 +341,26 @@ async def price_updater():
 
 async def signal_generator_task():
     """Background task to generate signals"""
-    await asyncio.sleep(10)  # Wait for some data to accumulate
+    await asyncio.sleep(5)  # Wait for data initialization
     
     while True:
         # Randomly select a few pairs to analyze
-        pairs_to_analyze = random.sample(CURRENCY_PAIRS, min(5, len(CURRENCY_PAIRS)))
+        pairs_to_analyze = random.sample(CURRENCY_PAIRS, min(8, len(CURRENCY_PAIRS)))
         
         for pair in pairs_to_analyze:
             # Generate signal for 1m
-            if random.random() < 0.3:  # 30% chance
+            if random.random() < 0.4:  # 40% chance
                 signal = await signal_generator.generate_signal(pair, "1m")
                 if signal:
                     logging.info(f"Generated 1m signal: {pair} {signal.direction} {signal.confidence}%")
             
             # Generate signal for 5m
-            if random.random() < 0.2:  # 20% chance
+            if random.random() < 0.3:  # 30% chance
                 signal = await signal_generator.generate_signal(pair, "5m")
                 if signal:
                     logging.info(f"Generated 5m signal: {pair} {signal.direction} {signal.confidence}%")
         
-        await asyncio.sleep(8)  # Check every 8 seconds
+        await asyncio.sleep(6)  # Check every 6 seconds
 
 
 # API Routes
